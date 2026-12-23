@@ -1,0 +1,9 @@
+[default]
+workspace = true
+all-features = true
+engine = "Llvm"
+follow-exec = true
+test-timeout = "5m"
+output-dir = "target/coverage"
+out = ["Html", "Lcov"]
+exclude-files = ["**/tests/*", "**/benches/*", "**/build.rs"]

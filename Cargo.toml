@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["crates/workbench-adapters", "crates/workbench-cli", "crates/workbench-core"]
+
+[workspace.dependencies]
+
+[workspace.lints.clippy]
+clone_on_ref_ptr = "warn"
+expect_used = "deny"
+implicit_clone = "warn"
+inefficient_to_string = "warn"
+large_enum_variant = "deny"
+large_futures = "warn"
+large_types_passed_by_value = "warn"
+missing_safety_doc = "deny"
+needless_collect = "warn"
+panic = "deny"
+perf = { level = "warn", priority = -1 }
+redundant_clone = "deny"
+str_to_string = "warn"
+todo = "warn"
+trivially_copy_pass_by_ref = "warn"
+unwrap_used = "deny"
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unsafe_code = "deny"
+
+[profile.dev]
+opt-level = 0
+debug = true
+split-debuginfo = "unpacked"
+lto = false
+
+[profile.release]
+opt-level = 3
+strip = true
+lto = "fat"
+panic = "abort"
+codegen-units = 1
